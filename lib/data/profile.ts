@@ -24,6 +24,7 @@ export const profile = {
 export const socials: Social[] = [
   { name: "LinkedIn", url: "https://www.linkedin.com/in/mark-andrei-condino-0323a5327" },
   { name: "GitHub", url: "https://github.com/NOTMORSE-PROG" },
+  { name: "X", url: "https://x.com/Markinthov" },
   { name: "Upwork", url: "https://www.upwork.com/freelancers/~01f6500b8363b411d9?mp_source=share" },
   { name: "Fiverr", url: "https://www.fiverr.com/s/dDG9Zb6" },
 ]

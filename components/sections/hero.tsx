@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react"
 import { profile, socials } from "@/lib/data/profile"
 
-const heroSocials = socials.filter((s) => s.name === "GitHub" || s.name === "LinkedIn")
+const heroSocials = socials.filter((social) => ["LinkedIn", "GitHub", "X"].includes(social.name))
 
 export function Hero() {
   return (
