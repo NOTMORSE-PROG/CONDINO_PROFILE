@@ -10,7 +10,7 @@ export function SiteHeader({ home = false }: { home?: boolean }) {
         {home ? profile.role : profile.name}
       </Link>
       <nav aria-label="Main navigation">
-        <Link href={home ? "#work" : "/work"}>Work</Link>
+        <Link href="/work">All projects</Link>
         <Link href={home ? "#about" : "/#about"}>About</Link>
         <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer">
           Résumé <ArrowUpRight size={15} aria-hidden="true" />
