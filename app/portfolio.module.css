@@ -260,6 +260,19 @@
 .about { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(1.2rem, 4.5vw, 4.75rem); padding-block: clamp(2rem, 5vw, 5rem); }
 .about .label { color: hsl(var(--accent)); }
 .sectionTitle { margin-top: 0.22em; font-size: clamp(2.45rem, 6.7vw, 7rem); font-weight: 850; letter-spacing: -0.082em; line-height: 0.94; }
+.bioIntro {
+  display: grid;
+  grid-template-columns: clamp(5.5rem, 12vw, 10rem) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(0.85rem, 1.9vw, 1.75rem);
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  border: 1px solid hsl(var(--border));
+}
+
 .bio h3 { font-size: clamp(1.25rem, 2.5vw, 2.45rem); font-weight: 750; letter-spacing: -0.045em; line-height: 1.07; }
 .bio p { margin-top: 0.7rem; max-width: 51ch; font-size: clamp(0.9rem, 1.32vw, 1.25rem); }
 .experience { margin-top: 1.05rem; }
