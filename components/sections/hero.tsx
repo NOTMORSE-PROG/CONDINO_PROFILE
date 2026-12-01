@@ -16,13 +16,13 @@ export function Hero() {
         <p>{profile.location}</p>
       </div>
 
-      <article className={styles.flagship} aria-labelledby="flagship-title">
+      <article id={`project-${flagship.slug}`} className={styles.flagship} aria-labelledby="flagship-title">
         <div className={styles.flagshipCaption}>
           <div>
             <h2 id="flagship-title">{flagship.title}</h2>
             <p>{flagship.summary}</p>
           </div>
-          <Link href={`/work/${flagship.slug}`} className={styles.flagshipLink}>
+          <Link href={`/work/${flagship.slug}?from=portfolio`} className={styles.flagshipLink}>
             View case study <ArrowUpRight aria-hidden="true" />
           </Link>
         </div>

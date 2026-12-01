@@ -18,7 +18,7 @@ export interface Project {
   githubUrls: { label?: string; url: string }[]
   documentationUrl?: string
   workflow?: string[]
-  caseStudy?: {
+  caseStudy: {
     challenge: string
     contribution: string
     decision: string

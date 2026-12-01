@@ -1,10 +1,11 @@
 import type { Metadata } from "next"
-import Link from "next/link"
+import { Suspense } from "react"
 import { notFound } from "next/navigation"
-import { ArrowLeft } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { Contact } from "@/components/sections/contact"
 import { ImageSlideshow } from "@/components/image-slideshow"
+import { BackLink } from "@/components/project/back-link"
+import { ProjectBackLink } from "@/components/project/project-back-link"
 import { ProjectLinks } from "@/components/project/project-links"
 import { ReviewWorkflow } from "@/components/project/review-workflow"
 import { flagship, projects } from "@/lib/data/projects"
@@ -40,23 +41,21 @@ export default function ProjectPage({ params }: Props) {
   if (!project) notFound()
 
   const study = project.caseStudy
-  const sections = study
-    ? [
-        { label: "The challenge", text: study.challenge },
-        { label: "What I built", text: study.contribution },
-        { label: "Design decision", text: study.decision },
-        { label: "Result", text: study.result },
-      ]
-    : []
+  const sections = [
+    { label: "The challenge", text: study.challenge },
+    { label: "What I built", text: study.contribution },
+    { label: "Design decision", text: study.decision },
+    { label: "Result", text: study.result },
+  ]
 
   return (
     <>
       <div className={styles.frame}>
         <SiteHeader />
         <main className="mx-auto max-w-5xl pb-16 pt-7 sm:pb-24 sm:pt-10">
-          <Link href="/work" className="inline-flex items-center gap-2 text-sm font-semibold hover:text-accent">
-            <ArrowLeft size={14} aria-hidden="true" /> All work
-          </Link>
+          <Suspense fallback={<BackLink href="/work" label="Back to all work" />}>
+            <ProjectBackLink slug={project.slug} />
+          </Suspense>
           <p className={`mt-7 text-accent ${styles.label}`}>{project.type}</p>
           <h1 className={`max-w-4xl ${styles.sectionTitle}`}>{project.slug === flagship.slug ? flagship.title : project.title}</h1>
           {project.slug === flagship.slug && <p className="mt-2 text-lg font-semibold">{project.title}</p>}
@@ -64,20 +63,19 @@ export default function ProjectPage({ params }: Props) {
           <ProjectLinks project={project} />
 
           <div className="my-8 sm:my-10">
-            {project.images.length > 0 && <ImageSlideshow images={project.images} alt={project.title} priority />}
-            {project.workflow && <ReviewWorkflow steps={project.workflow} />}
+            {project.images.length > 0
+              ? <ImageSlideshow images={project.images} alt={project.title} priority />
+              : project.workflow && <ReviewWorkflow steps={project.workflow} />}
           </div>
 
-          {sections.length > 0 && (
-            <div className="grid gap-x-7 gap-y-6 sm:grid-cols-2">
-              {sections.map(({ label, text }) => (
-                <section key={label} className="border-t border-foreground pt-3">
-                  <h2 className="text-xl font-bold tracking-tight">{label}</h2>
-                  <p className="mt-2 max-w-prose text-muted-foreground">{text}</p>
-                </section>
-              ))}
-            </div>
-          )}
+          <div className="grid gap-x-7 gap-y-6 sm:grid-cols-2">
+            {sections.map(({ label, text }) => (
+              <section key={label} className="border-t border-foreground pt-3">
+                <h2 className="text-xl font-bold tracking-tight">{label}</h2>
+                <p className="mt-2 max-w-prose text-muted-foreground">{text}</p>
+              </section>
+            ))}
+          </div>
 
           <div className="mt-9 grid gap-7 border-t border-foreground pt-4 sm:grid-cols-[1.65fr_1fr]">
             <section>

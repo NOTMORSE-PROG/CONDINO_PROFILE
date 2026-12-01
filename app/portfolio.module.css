@@ -31,7 +31,7 @@
 }
 
 .masthead a:hover, .footerLinks a:hover, .archiveBar a:hover,
-.flagshipLink:hover, .email:hover, .storyLink:hover {
+.flagshipLink:hover, .email:hover, .story a:hover .storyLink {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
@@ -178,7 +178,7 @@
 
 .storyLink svg { width: 0.46em; height: 0.46em; color: hsl(var(--accent)); flex-shrink: 0; }
 
-.reviewWorkflow, .routePreview {
+.reviewWorkflow, .routePreview, .desktopPreview {
   position: relative;
   aspect-ratio: 1.53;
   overflow: hidden;
@@ -213,6 +213,21 @@
 }
 
 .reviewWorkflow svg { width: 0.72em; height: 0.72em; flex-shrink: 0; }
+
+.desktopPreview {
+  display: grid;
+  place-items: start center;
+  padding: 5% 6% 0;
+  background: linear-gradient(145deg, #392c3a, #665369);
+}
+
+.desktopPreview img {
+  width: 100%;
+  height: auto;
+  border: 1px solid #bbaab766;
+  border-radius: 4px;
+  box-shadow: 0.65rem 1.1rem 2rem #171119a1;
+}
 
 .routePreview {
   display: grid;
@@ -292,5 +307,5 @@
   .stories, .about { grid-template-columns: minmax(0, 1fr); }
   .story:first-child { padding-right: 0; border-right: 0; border-bottom: 1px solid hsl(var(--foreground)); }
   .story + .story { padding-left: 0; }
-  .reviewWorkflow, .routePreview { aspect-ratio: 1.8; }
+  .reviewWorkflow, .routePreview, .desktopPreview { aspect-ratio: 1.8; }
 }

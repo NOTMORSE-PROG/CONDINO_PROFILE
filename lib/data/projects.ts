@@ -1,5 +1,10 @@
 import type { Project } from "./types"
 
+const veridicalQueue = {
+  src: "/images/veridical/manuscript-queue.jpg",
+  label: "Manuscript queue with sample papers",
+}
+
 export const projects: Project[] = [
   {
     slug: "streampay",
@@ -40,6 +45,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ url: "https://github.com/NOTMORSE-PROG/StreamPay" }],
     documentationUrl: "/docs/streampay-documentation.pdf",
+    caseStudy: {
+      challenge: "Workers typically wait until payday to access wages they have already earned. Paying earlier needs a way to account for what is earned and what is still owed.",
+      contribution: "Built a Soroban salary-streaming contract, an employer dashboard, and a mobile web app for workers to check their balance and withdraw earnings.",
+      decision: "Calculated accrued wages from ledger timestamps using integer amounts. Cancellation pays earned wages first and returns the remaining escrow to the employer.",
+      result: "The Stellar testnet prototype demonstrates the full payroll flow, from funding a stream to partial cash-outs and cancellation with public transaction receipts.",
+    },
   },
   {
     slug: "tip-mart",
@@ -71,6 +82,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ url: "https://github.com/NOTMORSE-PROG/T.I.P-MART" }],
     documentationUrl: "/docs/tip-mart-documentation.pdf",
+    caseStudy: {
+      challenge: "Students who buy and sell on campus need a way to find listings, coordinate handoff, and keep track of orders.",
+      contribution: "Built an Android marketplace with seller listings, a cart and wishlist, in-app messaging, and order tracking backed by Firebase.",
+      decision: "Made campus pickup part of checkout so buyers and sellers can arrange the handoff alongside the order.",
+      result: "The app supports the complete campus purchase flow, from listing an item to choosing a payment method and arranging pickup.",
+    },
   },
   {
     slug: "filipinoblog",
@@ -104,6 +121,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ url: "https://github.com/NOTMORSE-PROG/Filipino-Blog" }],
     documentationUrl: "/docs/filipinoblog-documentation.pdf",
+    caseStudy: {
+      challenge: "Bloggers need a place to publish and organize their writing, and readers need a way to discover posts and other writers.",
+      contribution: "Built a PHP and MySQL blogging platform with a rich text editor, media uploads, author profiles, and an analytics dashboard.",
+      decision: "Used categories, tags, and discovery pages to help readers find related writing across authors.",
+      result: "Writers can publish, track views and engagement, and connect with other writers from a responsive site.",
+    },
   },
   {
     slug: "votehubph",
@@ -135,6 +158,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ url: "https://github.com/NOTMORSE-PROG/VoteHubPH" }],
     documentationUrl: "/docs/votehubph-documentation.pdf",
+    caseStudy: {
+      challenge: "It can be difficult to find candidate information for a specific Philippine locality when profiles span several levels of government.",
+      contribution: "Built a site for browsing candidates, elections, and party lists, with community submissions and an admin moderation workflow.",
+      decision: "Organized the directory around regions, provinces, cities, and barangays so readers can narrow the list to the races relevant to them.",
+      result: "Readers can look up local candidates, inspect profiles and party lists, and contribute posts that go through moderation.",
+    },
   },
   {
     slug: "codecompass",
@@ -168,6 +197,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ label: "Repository", url: "https://github.com/NOTMORSE-PROG/CodeCompass" }],
     documentationUrl: "/docs/codecompass-documentation.pdf",
+    caseStudy: {
+      challenge: "Computer science students deciding what to learn next need a plan that connects their skills to education and job opportunities in the Philippines.",
+      contribution: "Built web and Android experiences for career roadmaps, local job discovery, and an AI career coach for résumé and interview prep.",
+      decision: "Used a shared Django backend for the web and Android clients. Roadmaps break career goals into individual skills so students can track concrete milestones.",
+      result: "CodeCompass shipped on web and Android with personalized learning plans, local job listings, and progress tracking.",
+    },
   },
   {
     slug: "safetransit",
@@ -269,7 +304,7 @@ export const projects: Project[] = [
     featured: true,
     description:
       "A team capstone for the Technological Institute of the Philippines. VERIDICAL helps instructors evaluate CS and IT manuscripts against their own rubric, run integrity checks, and review an evidence-linked readiness report.",
-    images: [],
+    images: [veridicalQueue],
     tech: ["Python", "FastAPI", "React", "TypeScript", "Gemini", "PostgreSQL", "pgvector", "Cloudflare R2"],
     features: [
       "Instructor uploads for rubrics and manuscripts",
@@ -324,6 +359,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ url: "https://github.com/NOTMORSE-PROG/VoDeMe" }],
     documentationUrl: "/docs/vodeme-documentation.pdf",
+    caseStudy: {
+      challenge: "Grade 10 students need repeated practice with synonyms, collocations, and word formation after the initial lesson.",
+      contribution: "Built a vocabulary platform with video lessons, quizzes, three games, and a learner dashboard backed by PostgreSQL.",
+      decision: "Used lesson quizzes to gate game progression and stored points and completion together so learners can pick up where they left off.",
+      result: "Students can move from lesson to practice and see their quiz, game, and lesson progress across sessions.",
+    },
   },
   {
     slug: "vocanova",
@@ -354,6 +395,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ url: "https://github.com/NOTMORSE-PROG/VOCANOVA" }],
     documentationUrl: "/docs/vocanova-documentation.pdf",
+    caseStudy: {
+      challenge: "Learning new words takes regular practice, opportunities to hear pronunciation, and a way to revisit what students have learned.",
+      contribution: "Built an Android app with a four-week lesson program, vocabulary games, pronunciation audio, and a searchable personal word library.",
+      decision: "Paired a structured sequence of lessons with short games and daily words so students have both a clear pathway and quick ways to practice.",
+      result: "The app brings lessons, practice, rewards, and saved words into one place, with offline learning support.",
+    },
   },
   {
     slug: "tricognia-ville",
@@ -396,6 +443,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ label: "Repository", url: "https://github.com/NOTMORSE-PROG/TriCogniaVille" }],
     documentationUrl: "/docs/tricognia-ville-documentation.pdf",
+    caseStudy: {
+      challenge: "Grade 7 reading activities need to accommodate different reading levels and make progress visible to learners.",
+      contribution: "Built a Godot Android game with a reading assessment, six quest types, adaptive feedback, and cloud-synced learner progress.",
+      decision: "Tied completed reading quests to a village restoration shader. Buildings regain color as learners progress, giving each task a visible effect.",
+      result: "Learners can see their reading level, follow the story through comprehension quests, restore the village, and earn a completion certificate.",
+    },
   },
   {
     slug: "alex-quest",
@@ -438,6 +491,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ url: "https://github.com/NOTMORSE-PROG/Alex_Quest" }],
     documentationUrl: "/docs/alex-quest-documentation.pdf",
+    caseStudy: {
+      challenge: "Young English learners need feedback on pronunciation as they practice grammar and sentence construction.",
+      contribution: "Built a cross-platform app with five story chapters, speaking challenges, pronunciation scoring, and a teacher view for assessment history.",
+      decision: "Ran speech transcription on the device and scored content, pronunciation, and fluency separately. Student audio stays on the device.",
+      result: "Learners can get pronunciation feedback during a chapter challenge, and teachers can review saved assessments and transcripts.",
+    },
   },
   {
     slug: "linguaquest",
@@ -480,6 +539,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ label: "Repository", url: "https://github.com/NOTMORSE-PROG/LinguaQuest" }],
     documentationUrl: "/docs/linguaquest-documentation.pdf",
+    caseStudy: {
+      challenge: "Grade 7 Filipino learners need practice with several listening skills, including identifying the main idea, recognizing tone, and following a sequence.",
+      contribution: "Built seven listening islands, a real-time crew mode, and student and teacher views that track performance by listening skill.",
+      decision: "Gave each island one skill to practice, with targeted hints at each checkpoint and a progression threshold that makes mastery visible.",
+      result: "Learners can practice skills individually or with a crew. Teachers can review checkpoint accuracy and common mistakes.",
+    },
   },
 ]
 
@@ -498,12 +563,20 @@ export const selectedWork = [
     title: "VERIDICAL",
     summary: "AI-assisted research review for capstone instructors.",
     label: "AI · Capstone",
+    image: { src: veridicalQueue.src, alt: "VERIDICAL manuscript queue with three sample projects.", width: 1265, height: 1179 },
+    presentation: "desktop",
   },
   {
     slug: "safetransit",
     title: "SafeTransit",
     summary: "Safer route planning for commuters in Philippine cities.",
     label: "Mobile",
-    screenshot: "/images/safetransit/safetransit-3.jpg",
+    image: {
+      src: "/images/safetransit/safetransit-3.jpg",
+      alt: "SafeTransit route planner showing a walking route through Metro Manila.",
+      width: 381,
+      height: 842,
+    },
+    presentation: "phone",
   },
-]
+] as const
