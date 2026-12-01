@@ -52,7 +52,7 @@ export function ImageSlideshow({ images, alt, className, priority = false }: Ima
         >
           <Image
             src={image.src}
-            alt={`${alt} — ${image.label}`}
+            alt={`${alt}, ${image.label}`}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-contain"

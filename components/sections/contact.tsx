@@ -7,7 +7,7 @@ export function Contact() {
     <section id="contact" className="border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-24 md:px-8 md:py-36">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">03 — Contact</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">03 · Contact</p>
           <h2 className="mt-4 font-display text-4xl tracking-tight md:text-6xl">Let&rsquo;s build something.</h2>
           <p className="mt-6 max-w-prose leading-relaxed text-muted-foreground">
             Open to freelance projects and collaboration. The fastest way to reach me is email.

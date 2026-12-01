@@ -7,7 +7,7 @@ export function Hero() {
   return (
     <section id="top" className="mx-auto flex min-h-svh max-w-6xl flex-col justify-center px-6 pb-16 pt-32 md:px-8">
       <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
-        {profile.role} — {profile.location}
+        {profile.role} · {profile.location}
       </p>
 
       <h1 className="mt-6 font-display text-6xl leading-[0.95] tracking-tight md:text-8xl lg:text-9xl">
@@ -18,7 +18,7 @@ export function Hero() {
 
       <div className="mt-10 grid gap-8 border-t border-border pt-8 md:grid-cols-[1fr_auto] md:items-end">
         <p className="max-w-prose text-lg leading-relaxed text-muted-foreground">
-          I build web and mobile products — from Android apps in Kotlin and Jetpack Compose to full-stack platforms in
+          I build web and mobile products, from Android apps in Kotlin and Jetpack Compose to full-stack platforms in
           Next.js. Freelancing since 2023, shipping work that solves real problems for students and communities.
         </p>
 

@@ -21,12 +21,12 @@
 
 ## About Me
 
-I build websites and Android apps with **React**, **Next.js**, **Kotlin**, and **Firebase** — products that solve real problems for students and communities.
+I build websites and Android apps with **React**, **Next.js**, **Kotlin**, and **Firebase** to solve real problems for students and communities.
 
-- Freelancing since 2023 — shipped **10+ responsive websites** and **3+ Android apps**
-- Software Developer at **Ethos Bytes (Australia)** — Docker, Django, React, and OAuth 2.0 with Microsoft Entra
-- **Open Source President** — leading 50+ members
-- **Lead Cloud Security Officer** — implementing AWS compliance standards
+- Shipped **10+ responsive websites** and **3+ Android apps** as a freelancer since 2023
+- Software Developer at **Ethos Bytes (Australia)**, working with Docker, Django, React, and OAuth 2.0 with Microsoft Entra
+- Lead 50+ members as **Open Source President**
+- Implement AWS compliance standards as **Lead Cloud Security Officer**
 
 ---
 
@@ -83,7 +83,7 @@ A modern marketplace application for students of the Technological Institute of 
 ### CodeCompass
 **AI Career Platform**
 
-An AI-driven career guidance platform for Computer Science students in the Philippines, shipped on Web and Android — personalized learning roadmaps, local IT jobs, an AI Career Coach, and gamified progress tracking.
+An AI-driven career guidance platform for Computer Science students in the Philippines. The web and Android apps offer personalized learning roadmaps, local IT jobs, an AI Career Coach, and gamified progress tracking.
 
 **Tech:** React 18, Vite, Django REST, Java 11, Material Design 3
 

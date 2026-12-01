@@ -25,7 +25,7 @@ export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
           <Image
             src={cover.src}
-            alt={`${project.title} — ${cover.label}`}
+            alt={`${project.title}, ${cover.label}`}
             fill
             sizes="(max-width: 768px) 100vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"

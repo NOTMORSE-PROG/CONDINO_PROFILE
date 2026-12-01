@@ -2,7 +2,7 @@ import { profile, socials } from "@/lib/data/profile"
 import { projects } from "@/lib/data/projects"
 import { coreSkills, additionalSkills, specializations } from "@/lib/data/skills"
 
-// Serves /llms.txt — a plain-text, LLM-friendly summary of this site following
+// Serves /llms.txt, a plain-text, LLM-friendly summary of this site following
 // the llms.txt convention (https://llmstxt.org). AI assistants and answer
 // engines (ChatGPT, Claude, Perplexity, etc.) fetch this to understand who
 // Mark is and what he's built without having to parse the rendered page.
@@ -27,11 +27,11 @@ function buildLlmsTxt(): string {
   lines.push("")
 
   lines.push("## Core Skills")
-  coreSkills.forEach((skill) => lines.push(`- ${skill.name} — ${skill.desc}`))
+  coreSkills.forEach((skill) => lines.push(`- **${skill.name}**. ${skill.desc}`))
   lines.push("")
 
   lines.push("## Specializations")
-  specializations.forEach((spec) => lines.push(`- ${spec.name} — ${spec.desc}`))
+  specializations.forEach((spec) => lines.push(`- **${spec.name}**. ${spec.desc}`))
   lines.push("")
 
   lines.push("## Additional Technologies")

@@ -6,13 +6,12 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       {
-        // Standard search crawlers — full access.
+        // Give standard search crawlers full access.
         userAgent: "*",
         allow: "/",
       },
       {
-        // AI assistants and answer engines — explicitly allowed so this
-        // portfolio can be cited/found through AI search and chat products.
+        // Allow AI assistants and answer engines to find and cite this portfolio.
         userAgent: [
           "GPTBot",
           "ChatGPT-User",

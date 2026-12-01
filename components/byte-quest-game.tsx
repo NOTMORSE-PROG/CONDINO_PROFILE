@@ -2,11 +2,16 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { ArrowLeft, ArrowRight, RotateCcw, Volume2, VolumeX } from "lucide-react"
+import { githubProfileUrl } from "@/lib/data/profile"
 
 const WORLD_WIDTH = 960
 const WORLD_HEIGHT = 540
 const GROUND_Y = 468
 const START_TIME = 45
+const GAME_NAV_LINKS = [
+  { href: "/", label: "Back to portfolio" },
+  { href: githubProfileUrl, label: "Back to GitHub" },
+]
 
 type GameMode = "intro" | "playing" | "won" | "lost"
 type InputName = "left" | "right"
@@ -483,7 +488,7 @@ export function ByteQuestGame() {
     setTimeLeft(START_TIME)
     setMessage(
       petCountRef.current >= 3
-        ? "ZOOMIES active — Byte has five seconds of boosted running speed!"
+        ? "ZOOMIES active! Byte has five seconds of boosted running speed."
         : "Collect BUILD, WIN, and LEAD to open the portal.",
     )
     setGameMode("playing")
@@ -503,7 +508,7 @@ export function ByteQuestGame() {
     if (unlockedZoomies) {
       game.player.boostUntil = now + 5000
       addBurst(game, game.player.x + game.player.width / 2, game.player.y + 8, "#ff6bdb", 38)
-      showMessage("ZOOMIES UNLOCKED — five seconds of pink-powered speed!")
+      showMessage("ZOOMIES UNLOCKED! Five seconds of pink-powered speed.")
       playTone(520, 0.24, 1040)
     } else {
       const petsNeeded = 3 - (nextPetCount % 3)
@@ -600,7 +605,7 @@ export function ByteQuestGame() {
           core.collected = true
           const owned = game.cores.filter((item) => item.collected).map((item) => item.id)
           setCollected(owned)
-          showMessage(`${core.label} unlocked — ${core.sublabel}.`)
+          showMessage(`${core.label} unlocked (${core.sublabel}).`)
           addBurst(game, core.x, core.y, core.color)
           playTone(440 + owned.length * 120, 0.14, 780 + owned.length * 90)
         }
@@ -624,7 +629,7 @@ export function ByteQuestGame() {
       }
       if (game.timeLeft <= 0 && modeRef.current === "playing") {
         setGameMode("lost")
-        showMessage("The portal powered down—but Byte is ready to try again.")
+        showMessage("The portal powered down, but Byte is ready to try again.")
         playTone(210, 0.45, 95)
       }
 
@@ -761,13 +766,18 @@ export function ByteQuestGame() {
 
       <div className="relative mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-4 sm:px-6 lg:px-8">
         <header className="mb-4 flex items-center justify-between gap-4">
-          <a
-            href="/"
-            className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-slate-400 transition-colors hover:text-cyan-300"
-          >
-            <span aria-hidden="true" className="transition-transform group-hover:-translate-x-1">←</span>
-            Mark's portfolio
-          </a>
+          <nav aria-label="Game navigation" className="flex flex-wrap gap-x-4 gap-y-1">
+            {GAME_NAV_LINKS.map(({ href, label }) => (
+              <a
+                key={href}
+                href={href}
+                className="group inline-flex min-h-8 items-center gap-1.5 whitespace-nowrap font-mono text-xs uppercase tracking-wide text-slate-400 transition-colors hover:text-cyan-300 focus-visible:text-cyan-300"
+              >
+                <ArrowLeft aria-hidden="true" className="h-3 w-3 transition-transform group-hover:-translate-x-0.5" />
+                {label}
+              </a>
+            ))}
+          </nav>
 
           <div className="flex items-center gap-3">
             <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] text-slate-500 sm:inline">

@@ -8,7 +8,7 @@ export function About() {
     <section id="about" className="border-t border-border">
       <div className="mx-auto max-w-6xl px-6 py-24 md:px-8 md:py-36">
         <Reveal>
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">02 — About</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">02 · About</p>
           <h2 className="mt-4 max-w-2xl font-display text-4xl tracking-tight md:text-6xl">
             Developer, and a bit of a builder.
           </h2>

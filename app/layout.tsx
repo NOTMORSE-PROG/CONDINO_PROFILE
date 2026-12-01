@@ -20,11 +20,11 @@ const description =
 export const metadata: Metadata = {
   metadataBase: new URL("https://condino-profile.vercel.app"),
   title: {
-    default: "Mark Andrei Condino — Software Developer",
-    template: "%s — Mark Andrei Condino",
+    default: "Mark Andrei Condino | Software Developer",
+    template: "%s | Mark Andrei Condino",
   },
   description,
-  applicationName: "Mark Andrei Condino — Portfolio",
+  applicationName: "Mark Andrei Condino | Portfolio",
   category: "technology",
   keywords: [
     "Mark Andrei Condino",
@@ -59,14 +59,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: "https://condino-profile.vercel.app",
     siteName: "Mark Andrei Condino",
-    title: "Mark Andrei Condino — Software Developer",
+    title: "Mark Andrei Condino | Software Developer",
     description:
       "Software developer building web and mobile products with Next.js, React, Kotlin, and Jetpack Compose.",
     images: [{ url: "/images/mark-profile.jpg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Mark Andrei Condino — Software Developer",
+    title: "Mark Andrei Condino | Software Developer",
     description:
       "Software developer building web and mobile products with Next.js, React, Kotlin, and Jetpack Compose.",
     images: ["/images/mark-profile.jpg"],
