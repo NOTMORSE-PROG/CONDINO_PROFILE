@@ -304,7 +304,16 @@ export const projects: Project[] = [
     featured: true,
     description:
       "A team capstone for the Technological Institute of the Philippines. VERIDICAL helps instructors evaluate CS and IT manuscripts against their own rubric, run integrity checks, and review an evidence-linked readiness report.",
-    images: [veridicalQueue],
+    images: [
+      veridicalQueue,
+      { src: "/images/veridical/overview.jpg", label: "Instructor dashboard with queue totals and readiness" },
+      { src: "/images/veridical/rubrics.jpg", label: "Rubric library with versions and pass marks" },
+      { src: "/images/veridical/criteria-review.jpg", label: "Prepared criteria alongside the original rubric" },
+      { src: "/images/veridical/check-setup.jpg", label: "Rubric selection for a manuscript check" },
+      { src: "/images/veridical/document-viewer.jpg", label: "Manuscript viewer alongside criterion grades" },
+      { src: "/images/veridical/readiness-report.jpg", label: "Readiness report with criteria and findings" },
+      { src: "/images/veridical/review-history.jpg", label: "Activity log for a completed manuscript check" },
+    ],
     tech: ["Python", "FastAPI", "React", "TypeScript", "Gemini", "PostgreSQL", "pgvector", "Cloudflare R2"],
     features: [
       "Instructor uploads for rubrics and manuscripts",
@@ -563,7 +572,7 @@ export const selectedWork = [
     title: "VERIDICAL",
     summary: "AI-assisted research review for capstone instructors.",
     label: "AI · Capstone",
-    image: { src: veridicalQueue.src, alt: "VERIDICAL manuscript queue with three sample projects.", width: 1265, height: 1179 },
+    image: { src: veridicalQueue.src, alt: "VERIDICAL manuscript queue with two sample papers.", width: 1265, height: 856 },
     presentation: "desktop",
   },
   {
