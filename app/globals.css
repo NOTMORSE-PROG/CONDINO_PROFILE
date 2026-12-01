@@ -4,11 +4,11 @@
 
 @layer base {
   :root {
-    --background: 40 20% 98%;
-    --foreground: 20 8% 9%;
-    --card: 40 20% 98%;
+    --background: 34 53% 92%;
+    --foreground: 40 8% 7%;
+    --card: 34 53% 92%;
     --card-foreground: 20 8% 9%;
-    --popover: 40 20% 98%;
+    --popover: 34 53% 92%;
     --popover-foreground: 20 8% 9%;
     --primary: 20 8% 9%;
     --primary-foreground: 40 20% 98%;
@@ -16,13 +16,13 @@
     --secondary-foreground: 20 8% 9%;
     --muted: 30 8% 93%;
     --muted-foreground: 20 5% 40%;
-    --accent: 22 90% 52%;
+    --accent: 11 81% 41%;
     --accent-foreground: 40 20% 98%;
     --destructive: 0 84% 60%;
     --destructive-foreground: 40 20% 98%;
-    --border: 25 8% 86%;
+    --border: 29 14% 66%;
     --input: 25 8% 86%;
-    --ring: 22 90% 52%;
+    --ring: 11 81% 41%;
     --radius: 0.125rem;
   }
 
@@ -60,7 +60,11 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  scroll-padding-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }
 
 ::selection {

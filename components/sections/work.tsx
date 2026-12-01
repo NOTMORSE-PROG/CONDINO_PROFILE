@@ -1,95 +1,53 @@
-"use client"
-
-import { useMemo, useState } from "react"
-import { FeaturedProject } from "@/components/project/featured-project"
-import { ProjectCard } from "@/components/project/project-card"
-import { ProjectDialog } from "@/components/project/project-dialog"
-import { Reveal } from "@/components/reveal"
-import { archiveProjects, featuredProjects } from "@/lib/data/projects"
-import type { Project, ProjectCategory } from "@/lib/data/types"
-import { cn } from "@/lib/utils"
-
-type Filter = "all" | ProjectCategory
-
-const filters: { value: Filter; label: string }[] = [
-  { value: "all", label: "All" },
-  { value: "personal", label: "Personal" },
-  { value: "client", label: "Client" },
-]
+import type { CSSProperties } from "react"
+import Image from "next/image"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+import { ReviewWorkflow } from "@/components/project/review-workflow"
+import { projects, selectedWork } from "@/lib/data/projects"
+import styles from "@/app/portfolio.module.css"
 
 export function Work() {
-  const [filter, setFilter] = useState<Filter>("all")
-  const [activeProject, setActiveProject] = useState<Project | null>(null)
-  const [dialogOpen, setDialogOpen] = useState(false)
-
-  const visibleArchive = useMemo(
-    () => (filter === "all" ? archiveProjects : archiveProjects.filter((p) => p.category === filter)),
-    [filter],
-  )
-
-  const openDetails = (project: Project) => {
-    setActiveProject(project)
-    setDialogOpen(true)
-  }
-
   return (
-    <section id="work" className="border-t border-border">
-      <div className="mx-auto max-w-6xl px-6 py-24 md:px-8 md:py-36">
-        <Reveal>
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">01 · Selected Work</p>
-          <h2 className="mt-4 max-w-2xl font-display text-4xl tracking-tight md:text-6xl">
-            Products shipped end to end.
-          </h2>
-        </Reveal>
+    <section id="work" className={styles.selectedWork} aria-label="Selected work">
+      <div className={styles.stories}>
+        {selectedWork.map((story) => {
+          const workflow = projects.find((project) => project.slug === story.slug)?.workflow
 
-        <div className="mt-20 space-y-24 md:space-y-32">
-          {featuredProjects.map((project, index) => (
-            <FeaturedProject key={project.slug} project={project} index={index} onDetails={openDetails} />
-          ))}
-        </div>
-
-        <div className="mt-28 border-t border-border pt-16 md:mt-36">
-          <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">More projects</p>
-                <h3 className="mt-3 font-display text-3xl tracking-tight md:text-4xl">The rest of the work</h3>
+          return (
+            <article key={story.slug} className={styles.story}>
+              <h2>
+                <Link href={`/work/${story.slug}`} className={styles.storyLink}>
+                  {story.title} <ArrowUpRight aria-hidden="true" />
+                </Link>
+              </h2>
+              {workflow && <ReviewWorkflow steps={workflow} />}
+              {story.screenshot && (
+                <figure
+                  className={styles.routePreview}
+                  style={{ "--route-map": `url(${story.screenshot})` } as CSSProperties}
+                >
+                  <Image
+                    src={story.screenshot}
+                    alt="SafeTransit route planner showing a walking route through Metro Manila."
+                    width={381}
+                    height={842}
+                    sizes="(max-width: 640px) 42vw, 220px"
+                  />
+                </figure>
+              )}
+              <div className={styles.storyMeta}>
+                <p>{story.summary}</p>
+                <span className={styles.label}>{story.label}</span>
               </div>
-
-              <div role="tablist" aria-label="Filter projects" className="flex gap-6">
-                {filters.map((f) => {
-                  const selected = filter === f.value
-                  return (
-                    <button
-                      key={f.value}
-                      type="button"
-                      role="tab"
-                      aria-selected={selected}
-                      onClick={() => setFilter(f.value)}
-                      className={cn(
-                        "border-b-2 pb-1 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-                        selected
-                          ? "border-accent text-foreground"
-                          : "border-transparent text-muted-foreground hover:text-foreground",
-                      )}
-                    >
-                      {f.label}
-                    </button>
-                  )
-                })}
-              </div>
-            </div>
-          </Reveal>
-
-          <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visibleArchive.map((project, index) => (
-              <ProjectCard key={project.slug} project={project} index={index} onDetails={openDetails} />
-            ))}
-          </div>
-        </div>
+            </article>
+          )
+        })}
       </div>
-
-      <ProjectDialog project={activeProject} open={dialogOpen} onOpenChange={setDialogOpen} />
+      <div className={styles.archiveBar}>
+        <span>More projects</span>
+        <Link href="/work/streampay">StreamPay <ArrowUpRight size={14} aria-hidden="true" /></Link>
+        <Link href="/work">View all work <ArrowUpRight size={14} aria-hidden="true" /></Link>
+      </div>
     </section>
   )
 }

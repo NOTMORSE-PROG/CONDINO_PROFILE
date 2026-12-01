@@ -34,7 +34,7 @@ export function ImageSlideshow({ images, alt, className, priority = false }: Ima
   return (
     <div
       className={cn(
-        "group relative aspect-[16/10] w-full overflow-hidden border border-border bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "relative aspect-[4/3] w-full overflow-hidden border border-border bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:aspect-[16/10]",
         className,
       )}
       tabIndex={0}
@@ -42,29 +42,19 @@ export function ImageSlideshow({ images, alt, className, priority = false }: Ima
       aria-label={`${alt} screenshots`}
       onKeyDown={handleKeyDown}
     >
-      {images.map((image, index) => (
-        <div
-          key={image.src}
-          className={cn(
-            "absolute inset-0 transition-opacity duration-500",
-            index === currentIndex ? "opacity-100" : "pointer-events-none opacity-0",
-          )}
-        >
-          <Image
-            src={image.src}
-            alt={`${alt}, ${image.label}`}
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-contain"
-            priority={priority && index === 0}
-          />
-        </div>
-      ))}
+      <Image
+        src={current.src}
+        alt={`${alt}, ${current.label}`}
+        fill
+        sizes="(max-width: 64rem) 100vw, 64rem"
+        className="object-contain"
+        priority={priority && currentIndex === 0}
+      />
 
       {/* Label + counter */}
-      <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-2 bg-gradient-to-t from-foreground/70 to-transparent px-3 pb-2 pt-8">
-        <span className="truncate text-xs text-background">{current.label}</span>
-        <span className="shrink-0 font-mono text-xs tabular-nums text-background/80">
+      <div aria-live="polite" className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-2 border-t border-border bg-background px-3 py-2">
+        <span className="text-xs text-foreground">{current.label}</span>
+        <span className="shrink-0 font-mono text-xs tabular-nums text-muted-foreground">
           {currentIndex + 1}/{images.length}
         </span>
       </div>
@@ -75,7 +65,7 @@ export function ImageSlideshow({ images, alt, className, priority = false }: Ima
             type="button"
             aria-label="Previous screenshot"
             onClick={goPrev}
-            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 bg-background/80 p-2 text-foreground opacity-0 transition-opacity hover:text-accent focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100"
+            className="absolute left-2 top-1/2 z-10 -translate-y-1/2 border border-border bg-background p-2.5 text-foreground hover:text-accent"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -83,23 +73,23 @@ export function ImageSlideshow({ images, alt, className, priority = false }: Ima
             type="button"
             aria-label="Next screenshot"
             onClick={goNext}
-            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 bg-background/80 p-2 text-foreground opacity-0 transition-opacity hover:text-accent focus-visible:opacity-100 group-hover:opacity-100 group-focus-within:opacity-100"
+            className="absolute right-2 top-1/2 z-10 -translate-y-1/2 border border-border bg-background p-2.5 text-foreground hover:text-accent"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
 
-          <div className="absolute left-1/2 top-2 z-10 flex -translate-x-1/2 gap-1.5">
+          <div className="absolute left-1/2 top-2 z-10 flex -translate-x-1/2 border border-border bg-background">
             {images.map((_, index) => (
               <button
                 key={index}
                 type="button"
                 aria-label={`Go to screenshot ${index + 1}`}
                 onClick={() => setCurrentIndex(index)}
-                className={cn(
-                  "h-1.5 w-1.5 rounded-full transition-colors",
-                  index === currentIndex ? "bg-accent" : "bg-background/60 hover:bg-background",
-                )}
-              />
+                aria-pressed={index === currentIndex}
+                className="group grid h-7 w-6 place-items-center"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground group-aria-pressed:bg-accent" />
+              </button>
             ))}
           </div>
         </>

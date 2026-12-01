@@ -15,7 +15,7 @@ const fraunces = Fraunces({
 })
 
 const description =
-  "Software developer in Metro Manila, Philippines. Building web and mobile products with Next.js, React, Kotlin, and Jetpack Compose."
+  "Mark Andrei Condino is a software developer in Metro Manila. Explore his web, mobile, and AI work across aviation training, research review, and navigation."
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://condino-profile.vercel.app"),
@@ -60,15 +60,13 @@ export const metadata: Metadata = {
     url: "https://condino-profile.vercel.app",
     siteName: "Mark Andrei Condino",
     title: "Mark Andrei Condino | Software Developer",
-    description:
-      "Software developer building web and mobile products with Next.js, React, Kotlin, and Jetpack Compose.",
+    description,
     images: [{ url: "/images/mark-profile.jpg", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mark Andrei Condino | Software Developer",
-    description:
-      "Software developer building web and mobile products with Next.js, React, Kotlin, and Jetpack Compose.",
+    description,
     images: ["/images/mark-profile.jpg"],
   },
 }

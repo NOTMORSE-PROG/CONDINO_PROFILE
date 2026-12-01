@@ -17,16 +17,18 @@ export function ProjectLinks({ project }: { project: Project }) {
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>
       ))}
-      <a
-        href={project.documentationUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-accent"
-      >
-        <FileText className="h-4 w-4" />
-        Documentation
-        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </a>
+      {project.documentationUrl && (
+        <a
+          href={project.documentationUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-accent"
+        >
+          <FileText className="h-4 w-4" />
+          Documentation
+          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+      )}
     </div>
   )
 }

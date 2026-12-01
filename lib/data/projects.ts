@@ -6,7 +6,6 @@ export const projects: Project[] = [
     title: "StreamPay",
     category: "personal",
     type: "Blockchain Fintech Platform",
-    featured: true,
     description:
       "An on-chain salary streaming platform built for the APAC Stellar Hackathon. Employers escrow a pay period in a Soroban contract, wages accrue every second from ledger time, and workers can cash out earned funds at any time. StreamPay combines a responsive employer dashboard, a mobile-first worker PWA, public transaction receipts, and fair on-chain cancellation on Stellar testnet.",
     images: [
@@ -47,7 +46,6 @@ export const projects: Project[] = [
     title: "T.I.P MART",
     category: "personal",
     type: "Mobile App",
-    featured: true,
     description:
       "A modern Android marketplace application designed specifically for students of the Technological Institute of the Philippines (T.I.P). Built with Kotlin and Jetpack Compose, featuring secure authentication, smart pickup system, and comprehensive e-commerce functionality.",
     images: [
@@ -143,7 +141,6 @@ export const projects: Project[] = [
     title: "CodeCompass",
     category: "personal",
     type: "AI Career Platform",
-    featured: true,
     description:
       "An AI-driven career guidance platform built for Computer Science students in the Philippines, shipped on both Web and Android. CodeCompass generates personalized learning roadmaps, surfaces local IT jobs and CCS programs, tracks progress through XP and badges, and embeds an AI Career Coach for resume help and interview prep.",
     images: [
@@ -177,6 +174,7 @@ export const projects: Project[] = [
     title: "SafeTransit",
     category: "personal",
     type: "Safety Navigation App",
+    featured: true,
     description:
       "A safety-first navigation mobile app designed for women commuters in Philippine cities. Built with React Native and Expo SDK 54, SafeTransit pairs intelligent multi-modal route planning with community-powered safety alerts, family location sharing, and a discreet Silent Panic Button to create a complete journey protection network.",
     images: [
@@ -210,6 +208,12 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ url: "https://github.com/NOTMORSE-PROG/SafeTransit" }],
     documentationUrl: "/docs/safetransit-documentation.pdf",
+    caseStudy: {
+      challenge: "A commuter choosing a route needs to weigh safety alongside travel time. Reports from other commuters can help if they are visible during planning.",
+      contribution: "Built the React Native app with a route planner, a map of community reports, and location sharing for trusted contacts.",
+      decision: "Put safety scores and verified community reports alongside route options so users can compare them without leaving the map.",
+      result: "SafeTransit reached the finals of the NMWSO Safety-by-Design Grand Challenge.",
+    },
   },
   {
     slug: "paec",
@@ -250,6 +254,36 @@ export const projects: Project[] = [
     ],
     githubUrls: [{ label: "Repository", url: "https://github.com/NOTMORSE-PROG/PAEC" }],
     documentationUrl: "/docs/paec-documentation.pdf",
+    caseStudy: {
+      challenge: "Aviation English learners need to practise realistic radio exchanges and understand why a particular phrase needs correction.",
+      contribution: "Built four training modules, an automated transcript analysis tool, and progress tracking around a corpus of air traffic control recordings.",
+      decision: "The analysis view puts each correction beside the original transmission and shows the suggested wording in context.",
+      result: "Learners can practise a scenario, review annotated feedback, and track progress in one platform.",
+    },
+  },
+  {
+    slug: "veridical",
+    title: "VERIDICAL",
+    category: "personal",
+    type: "AI-Assisted Research Review",
+    featured: true,
+    description:
+      "A team capstone for the Technological Institute of the Philippines. VERIDICAL helps instructors evaluate CS and IT manuscripts against their own rubric, run integrity checks, and review an evidence-linked readiness report.",
+    images: [],
+    tech: ["Python", "FastAPI", "React", "TypeScript", "Gemini", "PostgreSQL", "pgvector", "Cloudflare R2"],
+    features: [
+      "Instructor uploads for rubrics and manuscripts",
+      "Rubric-based review with checks for citation integrity, statistical consistency, and originality",
+      "Evidence-linked reports that keep the final decision with the instructor",
+    ],
+    githubUrls: [{ url: "https://github.com/NOTMORSE-PROG/Veridical" }],
+    workflow: ["Upload manuscript", "Run integrity checks", "Instructor reviews findings"],
+    caseStudy: {
+      challenge: "Capstone instructors must apply their own rubric and check the evidence behind a manuscript's claims.",
+      contribution: "Developed backend workflows for rubric-based manuscript assessment, citation and statistical checks, and evidence-linked reports.",
+      decision: "The platform ties findings to evidence in the manuscript and leaves readiness decisions with the instructor.",
+      result: "The review workflow gives instructors one report they can use to inspect findings and decide what needs revision.",
+    },
   },
   {
     slug: "vodeme",
@@ -296,7 +330,6 @@ export const projects: Project[] = [
     title: "VocaNova 2025",
     category: "client",
     type: "Educational App",
-    featured: true,
     description:
       "A comprehensive vocabulary learning Android application with interactive lessons, engaging mini-games, and gamification system. Features structured learning paths, achievement tracking, and immersive educational games with Material Design 3 interface.",
     images: [
@@ -450,5 +483,27 @@ export const projects: Project[] = [
   },
 ]
 
-export const featuredProjects = projects.filter((p) => p.featured)
-export const archiveProjects = projects.filter((p) => !p.featured)
+export const flagship = {
+  slug: "paec",
+  title: "PAEC",
+  summary: "Aviation English training",
+  backdrop: "/images/paec/airport-dusk.webp",
+  screenshot: "/images/paec/paec-6.png",
+  annotation: "Transcript feedback",
+}
+
+export const selectedWork = [
+  {
+    slug: "veridical",
+    title: "VERIDICAL",
+    summary: "AI-assisted research review for capstone instructors.",
+    label: "AI · Capstone",
+  },
+  {
+    slug: "safetransit",
+    title: "SafeTransit",
+    summary: "Safer route planning for commuters in Philippine cities.",
+    label: "Mobile",
+    screenshot: "/images/safetransit/safetransit-3.jpg",
+  },
+]

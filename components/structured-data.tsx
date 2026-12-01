@@ -55,14 +55,15 @@ export function StructuredData() {
 
   const projectWorks = projects.map((project) => ({
     "@type": "CreativeWork",
-    "@id": `${baseUrl}/#project-${project.slug}`,
+    "@id": `${baseUrl}/work/${project.slug}`,
     name: project.title,
     description: project.description,
     creator: { "@id": `${baseUrl}/#person` },
     keywords: project.tech.join(", "),
     genre: project.type,
-    url: project.githubUrls[0]?.url,
-    image: `${baseUrl}${project.images[0]?.src}`,
+    url: `${baseUrl}/work/${project.slug}`,
+    sameAs: project.githubUrls.map((link) => link.url),
+    image: project.images[0] ? `${baseUrl}${project.images[0].src}` : undefined,
   }))
 
   const jsonLd = {

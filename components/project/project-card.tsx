@@ -1,52 +1,31 @@
-"use client"
-
 import Image from "next/image"
-import { Badge } from "@/components/ui/badge"
-import { Reveal } from "@/components/reveal"
+import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+import { ReviewWorkflow } from "@/components/project/review-workflow"
 import type { Project } from "@/lib/data/types"
 
-interface ProjectCardProps {
-  project: Project
-  index: number
-  onDetails: (project: Project) => void
-}
-
-export function ProjectCard({ project, index, onDetails }: ProjectCardProps) {
+export function ProjectCard({ project }: { project: Project }) {
   const cover = project.images[0]
-  const extraTech = project.tech.length - 3
 
   return (
-    <Reveal index={index} className="h-full">
-      <button
-        type="button"
-        onClick={() => onDetails(project)}
-        className="group flex h-full w-full flex-col border border-border text-left transition-colors hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      >
-        <div className="relative aspect-[16/10] w-full overflow-hidden bg-muted">
-          <Image
-            src={cover.src}
-            alt={`${project.title}, ${cover.label}`}
-            fill
-            sizes="(max-width: 768px) 100vw, 33vw"
-            className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-          />
+    <article className="border-t border-foreground pt-4">
+      <Link href={`/work/${project.slug}`} className="group block focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+        <div className="mb-3 aspect-[16/10] overflow-hidden bg-muted">
+          {cover ? (
+            <Image
+              src={cover.src}
+              alt={cover.label}
+              width={480}
+              height={300}
+              className="h-full w-full object-cover object-top transition-transform duration-300 motion-safe:group-hover:scale-[1.02]"
+            />
+          ) : project.workflow && <ReviewWorkflow steps={project.workflow} />}
         </div>
-        <div className="flex flex-1 flex-col gap-2 p-5">
-          <div className="flex items-start justify-between gap-3">
-            <h4 className="font-display text-lg leading-snug transition-colors group-hover:text-accent">
-              {project.title}
-            </h4>
-            <Badge variant="outline" className="shrink-0 capitalize">
-              {project.category}
-            </Badge>
-          </div>
-          <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">{project.type}</p>
-          <p className="mt-auto pt-2 text-sm text-muted-foreground">
-            {project.tech.slice(0, 3).join(" · ")}
-            {extraTech > 0 && ` · +${extraTech}`}
-          </p>
-        </div>
-      </button>
-    </Reveal>
+        <h2 className="flex items-baseline justify-between gap-3 text-xl font-bold leading-tight tracking-tight group-hover:text-accent">
+          {project.title} <ArrowUpRight size={16} className="shrink-0" aria-hidden="true" />
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">{project.type} · {project.category === "client" ? "Client" : "Personal"}</p>
+      </Link>
+    </article>
   )
 }

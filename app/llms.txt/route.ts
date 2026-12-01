@@ -45,13 +45,15 @@ function buildLlmsTxt(): string {
     lines.push(`- Type: ${project.type} (${project.category === "client" ? "Client work" : "Personal project"})`)
     lines.push(`- Tech: ${project.tech.join(", ")}`)
     project.githubUrls.forEach((repo) => lines.push(`- ${repo.label ? `GitHub (${repo.label})` : "GitHub"}: ${repo.url}`))
-    lines.push(`- Documentation: ${baseUrl}${project.documentationUrl}`)
+    lines.push(`- Project page: ${baseUrl}/work/${project.slug}`)
+    if (project.documentationUrl) lines.push(`- Documentation: ${baseUrl}${project.documentationUrl}`)
     lines.push(`- ${project.description}`)
     lines.push("")
   }
 
   lines.push("## Pages")
   lines.push(`- Portfolio home: ${baseUrl}/`)
+  lines.push(`- Project archive: ${baseUrl}/work`)
   lines.push(`- Byte Quest (mini-game easter egg): ${baseUrl}/byte-quest`)
   lines.push("")
   lines.push(`Sitemap: ${baseUrl}/sitemap.xml`)

@@ -16,7 +16,14 @@ export interface Project {
   tech: string[]
   features: string[]
   githubUrls: { label?: string; url: string }[]
-  documentationUrl: string
+  documentationUrl?: string
+  workflow?: string[]
+  caseStudy?: {
+    challenge: string
+    contribution: string
+    decision: string
+    result: string
+  }
 }
 
 export interface CoreSkill {
