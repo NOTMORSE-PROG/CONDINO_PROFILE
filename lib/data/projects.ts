@@ -1,4 +1,4 @@
-import type { Project } from "./types"
+import type { Project, ProjectOverview } from "./types"
 
 const veridicalQueue = {
   src: "/images/veridical/manuscript-queue.jpg",
@@ -564,22 +564,36 @@ export const flagship = {
   backdrop: "/images/paec/airport-dusk.webp",
   screenshot: "/images/paec/paec-6.png",
   annotation: "Transcript feedback",
+  overview: {
+    context: "Client project",
+    contribution: "Built four aviation English training modules and a transcript checker that flags wording by flight phase and suggests ICAO phraseology.",
+    tech: ["Next.js", "TypeScript", "PostgreSQL"],
+    link: { label: "Open PAEC", url: "https://corpusbasedsystem.vercel.app/" },
+  } satisfies ProjectOverview,
 }
 
 export const selectedWork = [
   {
     slug: "veridical",
     title: "VERIDICAL",
-    summary: "AI-assisted research review for capstone instructors.",
-    label: "AI · Capstone",
+    overview: {
+      context: "Team capstone",
+      contribution: "Built the FastAPI workflows for rubric assessment, citation and statistical checks, and reports that link findings back to the manuscript. Instructors review grades suggested by Gemini.",
+      tech: ["Python", "FastAPI", "Gemini", "PostgreSQL", "pgvector"],
+      link: { label: "VERIDICAL site", url: "https://veridical-app.vercel.app/" },
+    } satisfies ProjectOverview,
     image: { src: veridicalQueue.src, alt: "VERIDICAL manuscript queue with two sample papers.", width: 1265, height: 856 },
     presentation: "desktop",
   },
   {
     slug: "safetransit",
     title: "SafeTransit",
-    summary: "Safer route planning for commuters in Philippine cities.",
-    label: "Mobile",
+    overview: {
+      context: "Team lead, Safety-by-Design finalist",
+      contribution: "Built the mobile route planner for walking, driving, and transit, with verified community reports on the map and live location sharing for trusted contacts.",
+      tech: ["React Native", "Expo", "React Native Maps", "PostgreSQL"],
+      link: { label: "SafeTransit source", url: "https://github.com/NOTMORSE-PROG/SafeTransit" },
+    } satisfies ProjectOverview,
     image: {
       src: "/images/safetransit/safetransit-3.jpg",
       alt: "SafeTransit route planner showing a walking route through Metro Manila.",

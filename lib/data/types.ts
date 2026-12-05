@@ -5,6 +5,13 @@ export interface ProjectImage {
   label: string
 }
 
+export interface ProjectOverview {
+  context: string
+  contribution: string
+  tech: readonly string[]
+  link: { label: string; url: string }
+}
+
 export interface Project {
   slug: string
   title: string

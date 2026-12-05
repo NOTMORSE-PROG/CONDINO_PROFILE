@@ -2,6 +2,7 @@ import type { CSSProperties } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowUpRight } from "lucide-react"
+import { ProjectOverview } from "@/components/project/project-overview"
 import { selectedWork } from "@/lib/data/projects"
 import styles from "@/app/portfolio.module.css"
 
@@ -25,10 +26,7 @@ export function Work() {
                 />
               </figure>
             </Link>
-            <div className={styles.storyMeta}>
-              <p>{story.summary}</p>
-              <span className={styles.label}>{story.label}</span>
-            </div>
+            <ProjectOverview overview={story.overview} />
           </article>
         ))}
       </div>

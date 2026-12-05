@@ -17,9 +17,24 @@ export const profile = {
     "Outside client work, I lead 50+ members as Open Source President and serve as Lead Cloud Security Officer, implementing AWS compliance standards.",
   ],
   experience: [
-    { organization: "Tacci Bots", role: "AI Engineer Intern" },
-    { organization: "Freelance", role: "Full-Stack Developer" },
-    { organization: "Ethos Bytes", role: "Software Developer" },
+    {
+      organization: "Self-employed",
+      role: "Freelance Full-Stack Developer",
+      period: "Jun 2023 to present",
+      scope: "Delivered 10+ websites and 3+ Android apps, handling client requirements, development, testing, deployment, and handoff.",
+    },
+    {
+      organization: "Tacci Bots",
+      role: "AI Engineer Intern",
+      period: "Jun to Oct 2026",
+      scope: "Built and tested multi-step workflows in Make and Cloud37, including conditional routing, structured data mapping, and document generation.",
+    },
+    {
+      organization: "Ethos Bytes",
+      role: "Software Developer",
+      period: "Oct to Dec 2025",
+      scope: "Developed and tested Django and React features in Docker and implemented OAuth 2.0 sign-in with Microsoft Entra.",
+    },
   ],
   stats: [
     { value: "10+", label: "Websites Delivered" },

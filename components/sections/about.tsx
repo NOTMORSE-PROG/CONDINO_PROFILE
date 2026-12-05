@@ -5,10 +5,7 @@ import styles from "@/app/portfolio.module.css"
 export function About() {
   return (
     <section id="about" className={styles.about} aria-labelledby="about-title">
-      <div>
-        <p className={styles.label}>About</p>
-        <h2 id="about-title" className={styles.sectionTitle}>From idea to deployment.</h2>
-      </div>
+      <h2 id="about-title" className={styles.sectionTitle}>About &amp; experience</h2>
       <div className={styles.bio}>
         <div className={styles.bioIntro}>
           <Image
@@ -25,10 +22,13 @@ export function About() {
           </div>
         </div>
         <dl className={styles.experience} aria-label="Selected experience">
-          {profile.experience.map(({ organization, role }) => (
+          {profile.experience.map(({ organization, role, period, scope }) => (
             <div key={organization}>
-              <dt>{organization}</dt>
-              <dd>{role}</dd>
+              <dt>
+                <span>{role}, {organization}</span>
+                <span className={styles.experiencePeriod}>{period}</span>
+              </dt>
+              <dd>{scope}</dd>
             </div>
           ))}
         </dl>
